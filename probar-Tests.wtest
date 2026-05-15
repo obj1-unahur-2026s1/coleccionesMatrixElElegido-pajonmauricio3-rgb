@@ -1,0 +1,36 @@
+import pasajeros.*
+import nave.*
+
+describe "Tests de la nave Matrix" {
+
+    test "La nave empieza con 3 pasajeros" {
+        assert.equals(3, nave.cantidadDePasajeros())
+    }
+    test "El pasajero con mayor vitalidad es Neo" {
+        assert.equals(neo, nave.pasajeroDeMayorVitalidad())
+    }
+
+    test "Bajar un pasajero disminuye la cantidad" {
+        nave.bajarseDeLaNave(trinity)
+        assert.equals(2, nave.cantidadDePasajeros())
+    }
+
+    test "Cuando Neo salta pierde la mitad de energia" {
+        neo.saltar()
+        assert.equals(5, neo.vitalidad())
+    }
+
+    test "Morfeo pierde vitalidad al saltar" {
+        morfeo.saltar()
+        assert.equals(7, morfeo.vitalidad())
+    }
+
+    test "Trinity siempre tiene vitalidad 0" {
+        trinity.saltar()
+        assert.equals(0, trinity.vitalidad())
+    }
+    test "Cuando la nave choca todos se van" {
+        nave.chocar()
+        assert.equals(0, nave.cantidadDePasajeros())
+    }
+}
